@@ -44,6 +44,42 @@ Built and tested on a **Xiaomi F2 Fire TV** (Fire OS 8) and a **Xiaomi Mi Smart 
 - `scripts/tune.sh`: faster animations, fewer apps kept in memory, no always-on scanning, optional
   ad-blocking DNS, optional "no automatic system updates", optional background limits per app.
 
+## Measured results
+
+Real measurements on the two devices, before and after, taken over ADB (`am start -W`,
+`/proc/meminfo`, `dumpsys meminfo`, per-app network counters). Where there was no "before"
+measurement, the table says so instead of guessing.
+
+**Xiaomi F2 Fire TV (Fire OS 8, 2 GB)**
+
+| | Before | After | What changed |
+|---|---|---|---|
+| Back to the home screen after a film | 3 to 6 s | **0.48 s** | Glass was killed for memory after every film; now it stays alive (KeepAliveService) |
+| Back to Glass from another screen | not measured | **0.12 to 0.15 s** | 3 runs, December 2026 |
+| Glass cold start | not measured | 1.28 s | only after a reboot or a crash |
+| Waking up from standby | up to **~1 min** stuck in Prime Video | wakes up clean | Prime Video looped on blocked telemetry at **55 to 85 % of a CPU core**, even in background: background run limited, and Glass closes apps 1 min after standby |
+| Opening live TV | +~2 s cold start of the Amazon TV app | app warmed up when the focus reaches the TV pill | channel switch is 3.8 s in total, most of it the tuner itself |
+| HDMI inputs (Fire OS 8.1.8.6) | opened a chooser or Live TV settings | open full screen in Glass | |
+| After a power cut, with ad-blocking DNS | "connected, no internet" until fixed by hand | fixed automatically | DNS guard: off after 60 s without internet, back on after 2 min (tested with a fake DNS) |
+| Preinstalled packages running | 32 more | disabled | telemetry, ACR, ads, promos, tutorials |
+| Free memory after reboot | not measured | ~690 MB | ~570 MB with Glass kept in memory (it holds ~110 to 136 MB) |
+
+**Xiaomi Mi Smart Projector 2 (Android TV 9, 2 GB)**
+
+| | Before | After | What changed |
+|---|---|---|---|
+| Free memory | ~850 MB | **~1.15 GB** | 19 system apps off (Google launcher, recommendations, setup wizard, Mi IoT...) |
+| Apps kept in memory after closing | up to 32 | up to 16 | `max_cached_processes` |
+| Internet used by the home screen | **16.5 MB in 20 min** (Google launcher previews and banners) | 0 | Glass instead of the Google launcher |
+| Internet use when idle | not measured | a few kB in 2 min | Spotify presence, Play Store, Google push; nothing to unknown servers |
+| Home screen shown | not measured | 0.52 s | |
+| Wi-Fi drop | switch Wi-Fi off and on by hand | automatic, 20 s after a drop or ~1 min if the router stops answering | Wi-Fi guard |
+| App start times | not measured | not measured | apps precompiled with `cmd package compile -m speed`; the gain was not timed |
+
+The first slowdown on the projector was the Play Store updating apps in the background
+(dex2oat at ~50 % CPU) and the Google launcher (~250 MB). On both devices the processor
+itself was never the limit; memory was.
+
 ## Quick start with Claude Code (easiest)
 
 This repo is also a **Claude Code plugin**: Claude walks you through the whole setup, one step at a
@@ -117,6 +153,12 @@ Outfit font: SIL Open Font License (`launcher/app/src/main/assets/fonts/OFL.txt`
 Una Home pulita e veloce per **Fire TV** e **Android TV**, più gli script per togliere dalla TV
 pubblicità, telemetria e app inutili. Tutto dal computer via rete (ADB): niente root, tutto
 reversibile.
+
+**Risultati misurati** (dettagli nelle tabelle *Measured results* sopra): sulla Fire TV il
+ritorno alla Home dopo un film passa da 3 a 6 secondi a 0,48; il risveglio dallo standby non resta
+più bloccato fino a un minuto dentro Prime Video; gli HDMI si riaprono e dopo un blackout internet
+torna da solo. Sul proiettore la memoria libera sale da ~850 MB a ~1,15 GB e la Home non scarica
+più 16,5 MB ogni 20 minuti di anteprime e banner.
 
 **Il modo più semplice è con Claude Code:** installa il plugin (comandi qui sopra in *Quick start*)
 e scrivi *"configura la mia TV"*. Claude ti guida un passo alla volta e chiede prima di cambiare
