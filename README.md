@@ -53,7 +53,7 @@ Real numbers from the two devices, measured over ADB before and after.
 | | Before | After | Gain |
 |---|---|---|---|
 | Back to the home screen after a film | 3 to 6 s | **0.48 s** | **up to 12x faster** |
-| Waking up from standby | up to **1 min** stuck in Prime Video | **ready at once** | up to 1 min saved |
+| Waking up from standby | up to **1 min** stuck in Prime Video | **straight to the home screen** | up to 1 min saved |
 | Prime Video in the background | **55 to 85 % of a CPU core**, always | **0 %** | a whole core back |
 | Opening live TV | +2 s app start | **app already warm** | ~2 s saved |
 | HDMI inputs | not opening (Fire OS 8.1.8.6) | **open full screen** | fixed |
