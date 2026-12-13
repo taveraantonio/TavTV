@@ -33,7 +33,10 @@ Built and tested on a **Xiaomi F2 Fire TV** (Fire OS 8) and a **Xiaomi Mi Smart 
   and back on once internet is back.
 - **Wi-Fi guard** (Android 9 devices, e.g. the projector): when Wi-Fi drops and Android doesn't
   reconnect within 20 s, or the router stops answering, Glass restarts Wi-Fi by itself.
-- No internet permission: Glass never talks to the network.
+- **Weather** next to the dock: now, today's max and min, and the city. The city comes from your
+  internet address once a day ([GeoJS](https://www.geojs.io)), the forecast from
+  [Open-Meteo](https://open-meteo.com): no account, no key. It refreshes at most every 30 minutes,
+  only when the home screen is in front. That's the only thing Glass uses the internet for.
 
 **The clean-up**
 - `devices/<model>/debloat.txt`: telemetry, ads, promos and preloaded apps to disable, each with a
@@ -103,6 +106,8 @@ from Settings → Applications. On Fire TV, Glass's Settings menu also has *Disa
 
 Glass started from [ivantrj/firetv-glass-launcher](https://github.com/ivantrj/firetv-glass-launcher);
 the ADB tools come from [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv). Both MIT.
+The weather (code and icons) comes from the same project's December 2026 version; data by
+[Open-Meteo](https://open-meteo.com) and [GeoJS](https://www.geojs.io).
 Outfit font: SIL Open Font License (`launcher/app/src/main/assets/fonts/OFL.txt`).
 
 ---

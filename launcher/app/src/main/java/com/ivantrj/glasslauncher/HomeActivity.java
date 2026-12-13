@@ -74,6 +74,10 @@ public class HomeActivity extends Activity {
     private LinearLayout dockRow, inputsMenu;
     private RecyclerView grid;
     private ImageView wallpaper;
+    private View weatherBox;
+    private WeatherIcon weatherIcon;
+    private TextView weatherTemp, weatherCondition, weatherRange;
+    private boolean weatherLoading;
     private GridAdapter adapter;
 
     private final List<AppInfo> dockApps = new ArrayList<>();
@@ -115,6 +119,8 @@ public class HomeActivity extends Activity {
     private ConnectivityManager connectivity;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
+    /** Separate thread for the network so a slow request never holds up image decoding. */
+    private final ExecutorService net = Executors.newSingleThreadExecutor();
     private final DecelerateInterpolator ease = new DecelerateInterpolator(1.8f);
 
     // ---------------------------------------------------------------- lifecycle
@@ -151,6 +157,14 @@ public class HomeActivity extends Activity {
         ((TextClock) findViewById(R.id.clock)).setTypeface(Fonts.outfit(this, 120));
         ((TextClock) findViewById(R.id.date)).setTypeface(Fonts.outfit(this, 300));
         dockTitle.setTypeface(Fonts.outfit(this, 250));
+        weatherBox = findViewById(R.id.weather);
+        weatherIcon = findViewById(R.id.weatherIcon);
+        weatherTemp = findViewById(R.id.weatherTemp);
+        weatherCondition = findViewById(R.id.weatherCondition);
+        weatherRange = findViewById(R.id.weatherRange);
+        weatherTemp.setTypeface(Fonts.outfit(this, 200));
+        weatherCondition.setTypeface(Fonts.outfit(this, 400));
+        weatherRange.setTypeface(Fonts.outfit(this, 300));
         for (View pill : pills) ((TextView) ((LinearLayout) pill).getChildAt(1)).setTypeface(Fonts.outfit(this, 400));
 
         glowDrawable = new GradientDrawable();
@@ -208,6 +222,7 @@ public class HomeActivity extends Activity {
         liveTvWarmed = false;
         updateGreeting();
         updateWifi();
+        updateWeather();
         loadWallpaper();
         if (configStamp() != loadedConfigStamp) loadApps(); // dock.txt / hidden.txt edited
     }
@@ -239,6 +254,7 @@ public class HomeActivity extends Activity {
         super.onDestroy();
         unregisterReceiver(packageReceiver);
         io.shutdownNow();
+        net.shutdownNow();
         // Let a recreated screen (Settings > Grid) free this one's tiles and bitmaps right away
         main.removeCallbacksAndMessages(null);
         if (glowAnimator != null) glowAnimator.cancel();
@@ -732,6 +748,9 @@ public class HomeActivity extends Activity {
             pills[i].animate().scaleX(s).scaleY(s).setDuration(animate ? 200 : 0).setInterpolator(ease).start();
         }
 
+        // The weather steps aside for the app grid
+        weatherBox.animate().alpha(zone == GRID ? 0f : 1f).setDuration(animate ? 260 : 0).start();
+
         // Down from the dock slides the whole page up; deeper rows scroll the grid itself
         float pageTarget = 0;
         int scrollTarget = 0;
@@ -953,7 +972,12 @@ public class HomeActivity extends Activity {
     }
 
     private final ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {
-        @Override public void onAvailable(Network n) { main.post(HomeActivity.this::updateWifi); }
+        @Override public void onAvailable(Network n) {
+            main.post(() -> {
+                updateWifi();
+                updateWeather(); // fetches only if the cached reading is old, e.g. after boot
+            });
+        }
         @Override public void onLost(Network n) { main.post(HomeActivity.this::updateWifi); }
         @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities c) { main.post(HomeActivity.this::updateWifi); }
     };
@@ -1032,6 +1056,34 @@ public class HomeActivity extends Activity {
                 wallpaper.setVisibility(bmp == null ? View.GONE : View.VISIBLE);
             });
         });
+    }
+
+    // ---------------------------------------------------------------- weather
+
+    /** Shows the cached reading at once; asks Open-Meteo only when it is older than 30 minutes. */
+    private void updateWeather() {
+        SharedPreferences wp = getSharedPreferences("weather", MODE_PRIVATE);
+        Weather cached = Weather.cached(wp);
+        if (cached != null) showWeather(cached);
+        if ((cached != null && !cached.stale()) || weatherLoading || stopped) return;
+        weatherLoading = true;
+        net.execute(() -> {
+            Weather w = Weather.fetch(wp);
+            main.post(() -> {
+                weatherLoading = false;
+                if (w != null) showWeather(w);
+            });
+        });
+    }
+
+    private void showWeather(Weather w) {
+        weatherIcon.setKind(w.icon());
+        weatherTemp.setText(w.temp + "°");
+        weatherCondition.setText(w.condition() == 0 ? "" : getString(w.condition()));
+        String range = getString(R.string.weather_range, w.high, w.low);
+        if (!w.city.isEmpty()) range += "  ·  " + w.city;
+        weatherRange.setText(range);
+        weatherBox.setVisibility(View.VISIBLE);
     }
 
     // ---------------------------------------------------------------- helpers

@@ -5,7 +5,8 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
-    <!-- No INTERNET permission: Glass never talks to the network -->
+    <!-- Only for the weather (Weather.java): GeoJS for the city, Open-Meteo for the forecast, over HTTPS -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Projector only (Android 9): restarts a Wi-Fi link that went dead, see Projector.java -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />

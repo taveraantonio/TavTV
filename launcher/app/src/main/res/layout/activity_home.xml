@@ -92,6 +92,58 @@
             android:textColor="#F2FFFFFF"
             android:textSize="50sp" />
 
+        <!-- Weather, right-aligned with the dock and level with the big app name -->
+        <LinearLayout
+            android:id="@+id/weather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="288dp"
+            android:layout_marginEnd="84dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <com.ivantrj.glasslauncher.WeatherIcon
+                android:id="@+id/weatherIcon"
+                android:layout_width="42dp"
+                android:layout_height="42dp" />
+
+            <TextView
+                android:id="@+id/weatherTemp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:includeFontPadding="false"
+                android:textColor="#F2FFFFFF"
+                android:textSize="44sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/weatherCondition"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:textColor="#E6FFFFFF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/weatherRange"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="240dp"
+                    android:ellipsize="end"
+                    android:singleLine="true"
+                    android:textColor="#99FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
         <LinearLayout
             android:id="@+id/dockRow"
             android:layout_width="816dp"
