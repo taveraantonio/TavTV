@@ -114,6 +114,13 @@ build Glass; on a Mac: `brew install openjdk@17 android-commandlinetools`).
    ```bash
    TV_HOST=192.168.1.50 scripts/install-glass.sh
    ```
+   **Signing key, your choice:**
+   - *(default)* your own private key, created on the first run in `~/.config/glass-signing` and
+     reused after. Glass is then a release build: nothing over ADB can read its private files.
+   - `--keystore my.jks [--alias mykey]`: sign with a keystore you already have (passwords are
+     asked, never saved).
+   - `--no-key`: Android's debug key, to try Glass quickly. Its files can be read over ADB, and
+     switching to a real key later needs an uninstall (the dock is lost).
 5. **Clean up** (pick your model's list, or copy one and edit it):
    ```bash
    TV_HOST=192.168.1.50 tools/disable.sh devices/xiaomi-f2-fire-tv/debloat.txt
@@ -133,7 +140,7 @@ from Settings → Applications. On Fire TV, Glass's Settings menu also has *Disa
   `pm enable` (or a factory reset).
 - After a big system update some apps may come back: run the clean-up line again.
 - Glass's settings live in the app; a new install signed with a different key needs an uninstall
-  and loses the dock order. Keep `~/.config/glass-signing`.
+  and loses the dock order. Keep `~/.config/glass-signing` (or your own keystore).
 - Ad-blocking DNS can upset apps whose telemetry it blocks (Prime Video retried in a loop on Fire
   TV): limit them with `--background-limit com.amazon.firebat`.
 
@@ -170,7 +177,9 @@ qualcosa.
    su Build, poi Debug USB) e annota l'indirizzo IP della TV.
 2. `python3 -m venv tools/venv && tools/venv/bin/pip install -r tools/requirements.txt`
 3. `TV_HOST=<ip> tools/venv/bin/python tools/tv.py --probe` e sulla TV premi **Consenti**.
-4. `TV_HOST=<ip> scripts/install-glass.sh` installa Glass.
+4. `TV_HOST=<ip> scripts/install-glass.sh` installa Glass con una chiave di firma tua, creata la
+   prima volta (consigliato). In alternativa `--keystore <file.jks>` per usare una chiave che hai
+   già, oppure `--no-key` per una prova veloce senza chiave (meno protetta).
 5. `TV_HOST=<ip> tools/disable.sh devices/<modello>/debloat.txt` disattiva le app inutili.
 6. `TV_HOST=<ip> scripts/tune.sh --adblock-dns` velocizza e blocca la pubblicità.
 

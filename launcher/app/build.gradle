@@ -15,10 +15,12 @@ android {
     }
 
     // Your own release key, outside the project and owner-only: ~/.config/glass-signing (signing.properties +
-    // .jks), created by scripts/install-glass.sh the first time. A release build is not debuggable, so
+    // .jks), created by scripts/install-glass.sh the first time, or any signing.properties you point
+    // GLASS_SIGNING at (scripts/install-glass.sh --keystore). A release build is not debuggable, so
     // nobody with ADB access can read Glass's private files with `run-as`.
     def signing = new Properties()
-    def signingFile = new File(System.getProperty('user.home'), '.config/glass-signing/signing.properties')
+    def signingFile = System.getenv('GLASS_SIGNING') ? new File(System.getenv('GLASS_SIGNING'))
+            : new File(System.getProperty('user.home'), '.config/glass-signing/signing.properties')
     if (signingFile.isFile()) signingFile.withInputStream { signing.load(it) }
     signingConfigs {
         release {

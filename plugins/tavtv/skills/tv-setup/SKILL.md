@@ -34,9 +34,12 @@ Work one step at a time, explain each step in plain words, in the user's languag
 
 ## 3. Install Glass (ask first)
 
-`TV_HOST=<ip> scripts/install-glass.sh`
+Ask the user how to sign Glass (one question, recommend the first):
+1. **Own key (recommended)**: `TV_HOST=<ip> scripts/install-glass.sh`. Creates a private key in `~/.config/glass-signing` the first time and reuses it. Release build: nothing over ADB can read Glass's files. Tell them to keep (back up) that folder.
+2. **A keystore they already have**: `TV_HOST=<ip> scripts/install-glass.sh --keystore <file.jks> --alias <alias>`. The script asks the passwords in the terminal: never ask the user to type passwords in chat, and never pass them on the command line; let the user run this one themselves if it needs typing.
+3. **No key, quick try**: `TV_HOST=<ip> scripts/install-glass.sh --no-key`. Debug build: its files are readable over ADB, and moving to a real key later needs `pm uninstall` (dock and settings are lost). Say so before using it.
 
-- It creates the user's own signing key in `~/.config/glass-signing` the first time. Tell them to keep it.
+An install that fails with a signature error means a Glass signed with another key is already there: ask before uninstalling it.
 - Fire TV: the Amazon launcher can't be disabled; Glass redirects the Home button (accessibility service). Android TV: Glass also becomes the default Home.
 - On Android TV the stock launcher (`com.google.android.tvlauncher`) has a higher Home priority than any app: Glass's service redirects it, and disabling it (it is in the projector list) makes Glass the only Home. Ask before disabling it.
 - After installing, verify: press Home (`input keyevent HOME`) from another app and check `mResumedActivity` is Glass. An injected HOME from the shell is not filtered by accessibility on some devices, and Android may delay app switches for 5 s after Home: wait before concluding.
