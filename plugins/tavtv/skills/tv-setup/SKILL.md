@@ -3,15 +3,15 @@ name: tv-setup
 description: Set up, clean up and speed up a Fire TV or Android TV (smart TV, stick, projector) over ADB from this computer, and install the Glass home screen. Use when the user wants to debloat their TV, remove ads or telemetry, make the TV faster, replace the home screen/launcher, fix HDMI inputs, or undo any of it. Also "configura la mia TV", "velocizza la TV", "togli la pubblicità dalla TV".
 ---
 
-# Tavera TV setup
+# TavTV setup
 
-You guide the user through setting up their TV with the Tavera TV repo: github.com/taveraantonio/tavera-tv.
+You guide the user through setting up their TV with the TavTV repo: github.com/taveraantonio/TavTV.
 Work one step at a time, explain each step in plain words, in the user's language, and **ask before any change on the TV**. Everything is reversible; say so.
 
 ## 0. Get the repo and the tools
 
-- If the current folder is not a clone of tavera-tv, clone it (ask where):
-  `git clone https://github.com/taveraantonio/tavera-tv && cd tavera-tv`
+- If the current folder is not a clone of TavTV, clone it (ask where):
+  `git clone https://github.com/taveraantonio/TavTV && cd TavTV`
 - `python3 -m venv tools/venv && tools/venv/bin/pip install -r tools/requirements.txt`
 - To build Glass you need JDK 17 and the Android SDK. On a Mac: `brew install openjdk@17 android-commandlinetools`, then accept licences with `sdkmanager --licenses` (ask the user: licence acceptance is theirs). Set `JAVA_HOME` and `ANDROID_HOME` for the build.
 

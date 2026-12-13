@@ -1,4 +1,4 @@
-# Tavera TV
+# TavTV
 
 A clean, fast home screen for **Fire TV** and **Android TV**, plus the scripts to take the junk off the
 TV first. Everything runs from your computer over the network (ADB): no root, nothing to buy, every
@@ -47,12 +47,12 @@ This repo is also a **Claude Code plugin**: Claude walks you through the whole s
 time, and asks before changing anything.
 
 ```
-/plugin marketplace add taveraantonio/tavera-tv
-/plugin install tavera-tv@tavera-tv
+/plugin marketplace add taveraantonio/TavTV
+/plugin install tavtv@tavtv
 ```
 
-Then just say *"set up my TV"* (or run `/tavera-tv:tv-setup`). In the Claude desktop app, add the
-marketplace once from a terminal (`claude plugin marketplace add taveraantonio/tavera-tv`), then
+Then just say *"set up my TV"* (or run `/tavtv:tv-setup`). In the Claude desktop app, add the
+marketplace once from a terminal (`claude plugin marketplace add taveraantonio/TavTV`), then
 install from **+ → Plugins** in the Code tab.
 
 ## Manual setup
