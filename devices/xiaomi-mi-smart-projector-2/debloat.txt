@@ -1,0 +1,28 @@
+# Xiaomi Mi Smart Projector 2 (fengmi MiProjM05, codename eva), Android TV 9, 2 GB RAM.
+# Disabled with `pm disable-user --user 0`, undo with `pm enable <package>`.
+#
+# Apply:   TV_HOST=<projector ip> tools/disable.sh devices/xiaomi-mi-smart-projector-2/debloat.txt
+# Undo:    TV_HOST=<projector ip> tools/restore.sh devices/xiaomi-mi-smart-projector-2/debloat.txt
+#
+# Kept: Play Store and Google services (app updates), Chromecast, voice search, everything
+# fengmi / droidlogic / formovie the projector needs (picture, focus, keystone, inputs), Launch Board.
+# Install Glass BEFORE applying this list: it disables the Google launcher, and Glass becomes Home.
+com.google.android.tvlauncher               # Google launcher: video previews, banners, recommendations; Home = Glass
+com.google.android.tvrecommendations        # recommendation rows (~100 MB always running)
+com.google.android.leanbacklauncher         # old Android TV launcher, unused
+com.google.android.leanbacklauncher.recommendations
+com.google.android.videos                   # Google Play Movies
+com.google.android.apps.nbu.smartconnect.tv # phone setup helper
+com.google.android.partnersetup             # partner setup, first boot only
+com.google.android.tungsten.setupwraith     # setup wizard, already done (~90 MB in memory)
+com.google.android.play.games               # Play Games
+com.google.android.feedback                 # feedback sender
+com.google.android.tv.bugreportsender       # bug reports
+com.google.android.backdrop                 # Ambient screensaver (downloads photos all the time)
+com.google.android.marvin.talkback          # screen reader (keep it if you need it)
+com.android.gallery3d                       # gallery
+com.android.camera2                         # camera app: Android sees no camera on this projector
+com.fengos.fmexplorer                       # stock file manager
+cn.formovie.fengos.iot                      # Mi IoT / Mi Home service (~145 MB in two processes)
+cn.formovie.fengos.usermanual               # user manual
+com.fengmi.testsuite                        # factory tests

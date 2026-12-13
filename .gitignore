@@ -1,0 +1,16 @@
+# Your ADB key and Python environment (created by tools/tv.py and the setup step)
+tools/adbkey/
+tools/venv/
+__pycache__/
+# Build output and machine-specific settings
+launcher/build/
+launcher/app/build/
+launcher/.gradle/
+launcher/local.properties
+*.apk
+*.jks
+*.keystore
+signing.properties
+.DS_Store
+.idea/
+*.iml

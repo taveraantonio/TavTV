@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ivantrj.glasslauncher'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.ivantrj.glasslauncher'
+        minSdk 28          // Fire OS 8 on the TV is Android 11 / API 30; the Xiaomi projector is Android TV 9 / API 28
+        targetSdk 30
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Your own release key, outside the project and owner-only: ~/.config/glass-signing (signing.properties +
+    // .jks), created by scripts/install-glass.sh the first time. A release build is not debuggable, so
+    // nobody with ADB access can read Glass's private files with `run-as`.
+    def signing = new Properties()
+    def signingFile = new File(System.getProperty('user.home'), '.config/glass-signing/signing.properties')
+    if (signingFile.isFile()) signingFile.withInputStream { signing.load(it) }
+    signingConfigs {
+        release {
+            if (signingFile.isFile()) {
+                storeFile file(signing['storeFile'])
+                storePassword signing['storePassword']
+                keyAlias signing['keyAlias']
+                keyPassword signing['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies {
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+}

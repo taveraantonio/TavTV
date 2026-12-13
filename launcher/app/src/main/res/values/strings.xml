@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name" translatable="false">Glass</string>
+    <string name="inputs">Inputs</string>
+    <string name="settings">Settings</string>
+    <string name="no_inputs">No external inputs on this device</string>
+    <string name="hdmi_no_signal">No signal</string>
+    <string name="input_av">AV (red, white, yellow)</string>
+    <string name="input_usb">USB devices</string>
+    <string name="live_tv">Live TV</string>
+    <string name="a11y_label">Glass Home button</string>
+    <string name="a11y_description">Opens the Glass home screen when you press Home, instead of the Amazon launcher.</string>
+
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="good_night">Good night</string>
+    <string name="offline">Offline</string>
+    <string name="ethernet">Ethernet</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="connected">Connected</string>
+    <string name="cant_open">Can\'t open that here</string>
+
+    <!-- Menu (☰) on a tile -->
+    <string name="menu_move">Move</string>
+    <string name="menu_dock_add">Add to dock</string>
+    <string name="menu_dock_remove">Remove from dock</string>
+    <string name="menu_dock_full">Dock full (max %d)</string>
+    <string name="menu_hide">Hide</string>
+    <string name="menu_app_info">App info</string>
+    <string name="move_hint">Moving: use the arrows, then OK to save</string>
+    <string name="move_saved">Position saved</string>
+
+    <!-- Settings pill -->
+    <string name="menu_tv_settings">Fire TV settings</string>
+    <string name="menu_hidden_apps">Hidden apps (%d)</string>
+    <string name="menu_no_hidden">No hidden apps</string>
+    <string name="menu_alphabetical">Sort the grid A–Z</string>
+    <string name="menu_reorder_hint">Hold OK (or ☰) on an app to move or hide it</string>
+    <string name="unhide">Show %s</string>
+    <string name="sorted">Grid sorted A–Z</string>
+    <string name="tv">TV</string>
+    <string name="menu_grid_to_6">Grid: switch to 6 columns</string>
+    <string name="menu_grid_to_4">Grid: switch to 4 columns</string>
+    <string name="menu_sky_on">Sky background: turn on</string>
+    <string name="menu_sky_off">Sky background: turn off</string>
+    <string name="menu_disable">Disable Glass…</string>
+    <string name="disable_yes">Yes, go back to the Amazon home</string>
+    <string name="disable_no">Cancel</string>
+    <string name="disable_note">To turn Glass back on, open it from Your apps</string>
+    <string name="disabled_toast">Glass is off. Open it from Your apps to turn it back on</string>
+    <string name="smart_home">Home</string>
+</resources>

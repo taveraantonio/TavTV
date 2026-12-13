@@ -1,0 +1,12 @@
+{
+  "name": "tavera-tv",
+  "description": "Clean up a Fire TV or Android TV and install the Glass home screen, with Claude guiding every step.",
+  "owner": { "name": "taveraantonio" },
+  "plugins": [
+    {
+      "name": "tavera-tv",
+      "source": "./plugins/tavera-tv",
+      "description": "Guided setup of a Fire TV or Android TV over ADB: Glass home screen, debloat, speed and ad-blocking, all reversible."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<resources>
+    <!-- Dock apps, left to right. Missing or disabled packages are skipped.
+         Overridable without rebuilding: ./configure.sh dock pkg1 pkg2 pkg3 pkg4 -->
+    <string-array name="dock_packages">
+        <item>com.spotify.tv.android</item>
+        <item>com.stremio.one</item>
+        <item>com.amazon.firebat</item>
+        <item>com.amazon.firetv.youtube</item>
+    </string-array>
+
+    <!-- Never shown in the grid: Amazon system screens that register phone-style launcher
+         entries, plus the stock launcher. Override without rebuilding:
+         ./configure.sh hide pkg ... (adds to this list) -->
+    <string-array name="hidden_packages">
+        <item>com.amazon.tv.launcher</item>
+        <item>com.amazon.audiohome</item>
+        <item>com.amazon.firetv.troubleshooting</item>
+        <item>com.amazon.ftv.profilepicker</item>
+        <item>com.amazon.ftv.screensaver</item>
+        <item>com.amazon.hedwig</item>
+        <item>com.amazon.smarthomemapviewapp</item>
+        <item>com.amazon.ssm</item>
+        <item>com.amazon.whasettings</item>
+        <!-- Fire OS lets only its own launcher open these (signature permissions): a tile would only fail -->
+        <item>com.apple.airplay.amazon.airplay</item>
+        <item>com.amazon.tv.quicksettings.ui</item>
+        <!-- Broadcast engines (HbbTV, operator apps): no screen of their own, the TV pill covers live TV -->
+        <item>com.mediatek.opapp</item>
+        <item>com.vewd.core.fvpplayer</item>
+        <item>com.vewd.core.opapp</item>
+        <item>com.vewd.core.tvapp</item>
+        <!-- Placeholder for Amazon's preview programme: only an information page -->
+        <item>com.amazon.tv.earlyaccess</item>
+    </string-array>
+
+    <!-- Tiles that open a specific screen instead of the app's default entry, as package/activity.
+         Appstore: its default entry is the app library, which bounces through the Amazon home. -->
+    <string-array name="launch_overrides">
+        <item>com.amazon.venezia/com.amazon.venezia.ade.ADEHomeActivity</item>
+    </string-array>
+
+    <!-- The TV pill and the Live TV row of Inputs: the antenna (DTT) channels, falling back to the player -->
+    <string-array name="live_tv_components">
+        <item>com.amazon.tv.livetv/com.amazon.tv.livetv.DttIconWrapperActivity</item>
+        <item>com.amazon.tv.livetv/com.amazon.tv.livetv.TvChannelsPlayerActivity</item>
+    </string-array>
+</resources>

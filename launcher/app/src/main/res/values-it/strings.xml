@@ -1,0 +1,49 @@
+<resources>
+    <string name="inputs">Ingressi</string>
+    <string name="settings">Impostazioni</string>
+    <string name="no_inputs">Nessun ingresso esterno su questo dispositivo</string>
+    <string name="hdmi_no_signal">Nessun segnale</string>
+    <string name="input_av">AV (rosso, bianco, giallo)</string>
+    <string name="input_usb">Dispositivi USB</string>
+    <string name="live_tv">TV in diretta</string>
+    <string name="a11y_label">Glass: tasto Home</string>
+    <string name="a11y_description">Apre la Home di Glass quando premi Home, al posto del launcher Amazon.</string>
+
+    <string name="good_morning">Buongiorno</string>
+    <string name="good_afternoon">Buon pomeriggio</string>
+    <string name="good_evening">Buonasera</string>
+    <string name="good_night">Buonanotte</string>
+    <string name="offline">Offline</string>
+    <string name="ethernet">Ethernet</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="connected">Connesso</string>
+    <string name="cant_open">Impossibile aprirlo qui</string>
+
+    <string name="menu_move">Sposta</string>
+    <string name="menu_dock_add">Aggiungi al dock</string>
+    <string name="menu_dock_remove">Togli dal dock</string>
+    <string name="menu_dock_full">Dock pieno (max %d)</string>
+    <string name="menu_hide">Nascondi</string>
+    <string name="menu_app_info">Info app</string>
+    <string name="move_hint">Spostamento: usa le frecce, poi OK per salvare</string>
+    <string name="move_saved">Posizione salvata</string>
+
+    <string name="menu_tv_settings">Impostazioni Fire TV</string>
+    <string name="menu_hidden_apps">App nascoste (%d)</string>
+    <string name="menu_no_hidden">Nessuna app nascosta</string>
+    <string name="menu_alphabetical">Ordina la griglia A–Z</string>
+    <string name="menu_reorder_hint">Tieni premuto OK (o ☰) su un\'app per spostarla</string>
+    <string name="unhide">Mostra %s</string>
+    <string name="sorted">Griglia in ordine alfabetico</string>
+    <string name="tv">TV</string>
+    <string name="menu_grid_to_6">Griglia: passa a 6 colonne</string>
+    <string name="menu_grid_to_4">Griglia: passa a 4 colonne</string>
+    <string name="menu_sky_on">Sfondo cielo: attiva</string>
+    <string name="menu_sky_off">Sfondo cielo: disattiva</string>
+    <string name="menu_disable">Disattiva Glass…</string>
+    <string name="disable_yes">Sì, torna alla Home Amazon</string>
+    <string name="disable_no">Annulla</string>
+    <string name="disable_note">Per riattivarlo, apri Glass da Le tue app</string>
+    <string name="disabled_toast">Glass disattivato. Aprilo da Le tue app per riattivarlo</string>
+    <string name="smart_home">Casa</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "name": "tavera-tv",
+  "version": "1.0.0",
+  "description": "Guided setup of a Fire TV or Android TV over ADB: Glass home screen, debloat, speed and ad-blocking, all reversible.",
+  "author": { "name": "taveraantonio" },
+  "homepage": "https://github.com/taveraantonio/tavera-tv",
+  "license": "MIT"
+}

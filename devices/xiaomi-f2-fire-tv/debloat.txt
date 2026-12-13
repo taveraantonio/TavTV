@@ -1,0 +1,58 @@
+# Xiaomi F2 Fire TV Edition (AFTBR92D74, codename ginzaeu), Fire OS 8 / Android 11.
+# Fire OS: the Amazon launcher can't be disabled; Glass takes over the Home button instead.
+#
+# Apply:   TV_HOST=<tv ip> tools/disable.sh devices/xiaomi-f2-fire-tv/debloat.txt
+# Undo:    TV_HOST=<tv ip> tools/restore.sh devices/xiaomi-f2-fire-tv/debloat.txt com.amazon.tv.launcher
+# After a Fire OS update some packages may come back: run the Apply line again.
+#
+# Kept on purpose: Fire OS updates (com.amazon.device.software.ota, .ota.override,
+# com.amazon.tv.forcedotaupdater.v2), com.amazon.tv.oobe (needed for a factory reset), Appstore
+# (com.amazon.venezia), launcher, settings, keyboard, Live TV / tuner / channel scan
+# (com.amazon.tv.livetv, com.amazon.mediatek.livetv, com.mediatek.*), HbbTV (com.vewd.*), HDMI ARC/CEC,
+# remote and Bluetooth, Alexa (com.amazon.vizzini and alexa.*), Prime Video (com.amazon.firebat),
+# AirPlay, casting, Miracast (com.amazon.cast.sink), Amazon Luna (com.amazon.gamehub),
+# com.amazon.media.recommendations (also runs system notifications), com.miui.tv.privacy.
+
+# Telemetry, analytics, ACR (viewing habits), advertising ID
+com.amazon.client.metrics.api
+# com.amazon.device.metrics          protected by Fire OS, cannot be disabled
+com.amazon.device.telemetry.emitter
+# com.amazon.device.logmanager       protected by Fire OS
+# com.amazon.device.crashmanager     protected by Fire OS
+com.amazon.dp.logger
+com.amazon.perfc
+com.amazon.perfcollection
+com.amazon.wirelessmetrics.service
+com.amazon.neo.minerva
+com.amazon.neo.minerva.logcat
+com.amazon.ceviche
+# com.amazon.diode                   protected by Fire OS
+# com.fireos.usagestats.proxy        protected by Fire OS
+com.amazon.tv.acr
+com.amazon.tv.developer.dataservice
+com.amazon.hybridadidservice
+com.amazon.privacypassservice
+# com.amazon.wifilocker              optional: syncs saved Wi-Fi passwords with the Amazon account
+com.miui.tv.analytics
+
+# Ads, shopping, promos, tutorials
+com.amazon.kso.blackbird
+com.amazon.sneakpeek
+# com.amazon.ftvads.deeplinking      protected by Fire OS
+com.amazon.shoptv.client
+com.amazon.tv.democontent.provider
+com.amazon.tv.easyupgrade
+com.amazon.minitv.android.app
+com.amazon.naatyam
+com.amazon.storm.lightning.tutorial
+com.amazon.tmm.tutorial
+com.amazon.tv.releasenotes
+com.amazon.systemnotices
+com.amazon.uxnotification
+
+# Preloaded apps (optional: keep the ones you use)
+com.amazon.bueller.music
+com.amazon.bueller.photos
+# com.amazon.hedwig                  keep it if you use "Alexa, switch to channel ..."
+com.amazon.tahoe
+com.amazon.tv.localgallery
